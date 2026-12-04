@@ -1,337 +1,235 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0a0518;
-  font-family: 'Sora', sans-serif;
-}
-
-/* ───── Wrapper ───── */
-.rw-wrap {
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url('1.jpg');
-  background-size: cover;
-  background-position: center;
-  position: relative;
   overflow: hidden;
-  padding: 2rem 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f172a;
+  user-select: none;
 }
 
-.rw-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(10, 5, 30, 0.58);
+#top-bar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: 2px solid #eab308;
+  color: #fff;
+  font-size: 14px;
+  z-index: 10;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  white-space: nowrap;
 }
-
-/* ───── Floating coins ───── */
-.rw-coin {
-  position: absolute;
-  font-size: 20px;
-  opacity: 0;
-  pointer-events: none;
-  animation: floatUp 4s ease-out infinite;
-  z-index: 2;
-}
-
-@keyframes floatUp {
-  0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
-  20%  { opacity: 1; }
-  80%  { opacity: 0.5; }
-  100% { opacity: 0; transform: translateY(-120px) rotate(360deg); }
-}
-
-/* ───── Card ───── */
-.rw-card {
-  background: rgba(10, 5, 30, 0.72);
-  border: 1px solid rgba(255, 200, 50, 0.25);
+.badge {
+  background: #eab308;
+  color: #111827;
+  padding: 4px 12px;
   border-radius: 20px;
-  padding: 2rem;
-  width: 100%;
-  max-width: 380px;
-  position: relative;
-  z-index: 3;
-  backdrop-filter: blur(10px);
+  font-weight: bold;
 }
-
-/* Gold top bar */
-.rw-bar {
-  position: absolute;
-  top: -1px;
-  left: 20px;
-  right: 20px;
-  height: 3px;
-  background: linear-gradient(90deg, #f7c948, #ff9d00, #f7c948);
-  border-radius: 0 0 4px 4px;
-  background-size: 200% 100%;
-  animation: shimmer 2.5s linear infinite;
-}
-
-@keyframes shimmer {
-  0%   { background-position: 0% 0; }
-  100% { background-position: 200% 0; }
-}
-
-/* ───── Badge ───── */
-.rw-badge-top {
-  display: inline-flex;
+label.toggle {
+  display: flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(90deg, #f7c948, #ff9d00);
-  color: #3b2000;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 14px;
+  cursor: pointer;
+  color: #e2e8f0;
+}
+button.btn-reset {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
   border-radius: 20px;
-  margin-bottom: 1rem;
-  letter-spacing: 0.02em;
+  font-weight: bold;
+  cursor: pointer;
 }
+button.btn-reset:hover { background: #dc2626; }
 
-/* ───── Headings ───── */
-.rw-title {
-  font-size: 22px;
-  font-weight: 700;
+#input-panel {
+  position: fixed;
+  top: 85px;
+  left: 20px;
+  width: 240px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 14px;
   color: #fff;
-  margin-bottom: 4px;
-}
-
-.rw-sub {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 1.25rem;
-  font-family: 'Be Vietnam Pro', sans-serif;
-}
-
-/* ───── Gift strip ───── */
-.rw-gift-strip {
-  background: rgba(247, 201, 72, 0.1);
-  border: 1px solid rgba(247, 201, 72, 0.3);
-  border-radius: 12px;
-  padding: 10px 14px;
+  z-index: 10;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
-  margin-bottom: 1.25rem;
 }
-
-.rw-gift-icon {
-  font-size: 22px;
-  flex-shrink: 0;
-}
-
-.rw-gift-text {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.75);
-  font-family: 'Be Vietnam Pro', sans-serif;
-  line-height: 1.55;
-}
-
-.rw-gift-text strong {
-  color: #f7c948;
-  font-weight: 600;
-}
-
-/* ───── Form labels ───── */
-.rw-label {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  margin-bottom: 6px;
-}
-
-/* ───── Inputs ───── */
-.rw-input-wrap {
-  position: relative;
-  margin-bottom: 14px;
-}
-
-.rw-input-icon {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+#input-panel h3 {
   font-size: 14px;
-  pointer-events: none;
-  opacity: 0.45;
+  color: #38bdf8;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 6px;
 }
-
-.rw-input {
+#items-textarea {
   width: 100%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 200, 50, 0.2);
+  height: 190px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
   border-radius: 10px;
-  padding: 10px 40px 10px 38px;
-  color: #fff;
+  padding: 10px;
+  font-family: inherit;
   font-size: 14px;
-  font-family: 'Be Vietnam Pro', sans-serif;
+  resize: none;
   outline: none;
-  transition: border-color 0.2s;
+  user-select: text;
 }
-
-.rw-input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+#items-textarea:focus { border-color: #eab308; }
+.btn-row {
+  display: flex;
+  gap: 6px;
 }
-
-.rw-input:focus {
-  border-color: #f7c948;
-}
-
-.rw-input.error {
-  border-color: #ff4444;
-}
-
-/* Toggle password button */
-.rw-toggle-pw {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
+.btn-apply {
+  flex: 1;
+  background: #0284c7;
+  color: #fff;
   border: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: bold;
   cursor: pointer;
-  font-size: 15px;
-  opacity: 0.4;
-  transition: opacity 0.15s;
-  padding: 4px;
+  font-size: 13px;
 }
-
-.rw-toggle-pw:hover {
-  opacity: 0.8;
-}
-
-/* ───── Forgot link ───── */
-.rw-forgot {
-  text-align: right;
-  margin: -6px 0 18px;
-}
-
-.rw-forgot a {
+.btn-apply:hover { background: #0369a1; }
+.btn-default-45 {
+  background: #475569;
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
   font-size: 12px;
-  color: #f7c948;
-  text-decoration: none;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  opacity: 0.85;
 }
+.btn-default-45:hover { background: #64748b; }
 
-.rw-forgot a:hover {
-  opacity: 1;
+#history-panel {
+  position: fixed;
+  top: 85px;
+  right: 20px;
+  width: 240px;
+  max-height: calc(100vh - 180px);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 14px;
+  color: #fff;
+  z-index: 10;
+  overflow-y: auto;
 }
-
-/* ───── Button ───── */
-.rw-btn {
-  width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(90deg, #f7c948, #ff9d00);
-  color: #2a1500;
+#history-panel h3 {
   font-size: 14px;
-  font-weight: 700;
-  font-family: 'Sora', sans-serif;
-  cursor: pointer;
-  letter-spacing: 0.03em;
-  transition: transform 0.15s, opacity 0.15s;
+  color: #eab308;
+  margin-bottom: 10px;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 6px;
+}
+#history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.num-ball {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 30% 30%, #eab308, #ca8a04);
+  color: #111827;
+  font-weight: 800;
+  font-size: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+  animation: popIn 0.3s ease-out;
 }
-
-.rw-btn:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
-}
-
-.rw-btn:active {
-  transform: scale(0.98);
-}
-
-/* ───── Register link ───── */
-.rw-register {
-  text-align: center;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.45);
-  font-family: 'Be Vietnam Pro', sans-serif;
-}
-
-.rw-register a {
-  color: #f7c948;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-/* ───── Success screen ───── */
-.rw-success {
-  display: none;
-  text-align: center;
-  padding: 1rem 0;
-  animation: popIn 0.4s ease;
-}
-
 @keyframes popIn {
-  0%   { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 1; transform: scale(1); }
+  0% { transform: scale(0); }
+  80% { transform: scale(1.15); }
+  100% { transform: scale(1); }
 }
 
-.rw-trophy {
-  font-size: 56px;
-  display: block;
-  margin-bottom: 12px;
-  animation: bounce 0.6s ease 0.2s both;
+#result-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 23, 42, 0.96);
+  border: 4px solid #eab308;
+  border-radius: 24px;
+  padding: 30px 50px;
+  text-align: center;
+  color: #fff;
+  z-index: 20;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.85);
+  animation: popIn 0.25s ease-out;
+  max-width: 80vw;
 }
-
-@keyframes bounce {
-  0%   { transform: translateY(-20px); opacity: 0; }
-  60%  { transform: translateY(4px); }
-  80%  { transform: translateY(-4px); }
-  100% { transform: translateY(0); opacity: 1; }
+#result-popup .title { font-size: 18px; color: #94a3b8; margin-bottom: 6px; }
+#result-popup .big-number {
+  font-size: 72px;
+  font-weight: 900;
+  color: #eab308;
+  line-height: 1.15;
+  text-shadow: 0 4px 20px rgba(234, 179, 8, 0.5);
+  margin: 10px 0 22px;
+  word-break: break-word;
 }
+#continue-btn {
+  background: #22c55e;
+  color: #0f172a;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+}
+#continue-btn:hover { background: #16a34a; color: #fff; }
 
-.rw-success-title {
+#bottom-controls {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+}
+#spin-btn {
+  background: linear-gradient(135deg, #eab308, #f97316);
+  color: #0f172a;
+  border: 3px solid #fff;
+  padding: 14px 38px;
   font-size: 20px;
-  font-weight: 700;
-  color: #f7c948;
-  margin-bottom: 6px;
+  font-weight: 900;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(234, 179, 8, 0.5);
+  transition: transform 0.15s, opacity 0.2s;
 }
-
-.rw-success-msg {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: 'Be Vietnam Pro', sans-serif;
-  margin-bottom: 1.25rem;
-  line-height: 1.6;
-}
-
-.rw-reward-chip {
-  background: rgba(247, 201, 72, 0.15);
-  border: 1px solid rgba(247, 201, 72, 0.4);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-bottom: 1.25rem;
-}
-
-.rw-reward-chip .amount {
-  font-size: 30px;
-  font-weight: 700;
-  color: #f7c948;
-}
-
-.rw-reward-chip .lbl {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
-  font-family: 'Be Vietnam Pro', sans-serif;
-  margin-top: 4px;
+#spin-btn:hover:not(:disabled) { transform: scale(1.05); }
+#spin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #475569;
+  color: #cbd5e1;
+  border-color: #64748b;
+  box-shadow: none;
 }

@@ -3,68 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đăng nhập nhận thưởng</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500&display=swap" rel="stylesheet" />
+  <title>hunt tuat</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
-  <div class="rw-wrap" id="rwWrap">
-    <div class="rw-overlay"></div>
+  <div id="top-bar">
+    <span> <b>hunt sv</b></span>
+    <span class="badge">Còn lại: <span id="remaining-count">45</span></span>
+    <label class="toggle">
+      <input type="checkbox" id="no-repeat-chk" checked />
+      no repeat
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="sound-chk" checked />
+      sound
+    </label>
+    <button class="btn-reset" id="reset-pool-btn">restart</button>
+  </div>
 
-    <div class="rw-card">
-      <div class="rw-bar"></div>
-
-      <div class="rw-badge-top">
-        ★ Chương trình thưởng
-      </div>
-
-      <h1 class="rw-title">Đăng nhập &amp; nhận thưởng</h1>
-      <p class="rw-sub">Đăng nhập để nhận phần quà</p>
-
-      <div class="rw-gift-strip">
-        <span class="rw-gift-icon">🎁</span>
-        <div class="rw-gift-text">
-          Đăng nhập nhận ngay <strong>500K </strong> !!
-        </div>
-      </div>
-
-      <div id="loginForm">
-        <p class="rw-label">Email , số điện thoại hoặc id </p>
-        <div class="rw-input-wrap">
-          <span class="rw-input-icon">👤</span>
-          <input class="rw-input" type="text" placeholder="Nhập email /SDT hoặc ID của bạn" id="userInput" />
-        </div>
-
-        <p class="rw-label">Mật khẩu</p>
-        <div class="rw-input-wrap">
-          <span class="rw-input-icon">🔒</span>
-          <input class="rw-input" type="password" placeholder="Nhập mật khẩu" id="passInput" />
-          <button class="rw-toggle-pw" id="toggleBtn" aria-label="Hiện/ẩn mật khẩu">👁</button>
-        </div>
-
-        <button class="rw-btn" id="loginBtn">
-          🎁 Đăng nhập &amp; nhận thưởng
-        </button>
-
-        <p class="rw-register">Chưa có tài khoản? <a href="#">Đăng ký ngay →</a></p>
-      </div>
-
-      <div class="rw-success" id="successView">
-        <span class="rw-trophy">🏆</span>
-        <h2 class="rw-success-title">XIN CHÚC MỪNG</h2>
-        <p class="rw-success-msg">Bạn đã đăng nhập thành công và nhận được phần thưởng</p>
-        <div class="rw-reward-chip">
-          <div class="amount">+500 K</div>
-          <div class="lbl">Điểm thưởng đã được cộng vào thông qua quân huy</div>
-        </div>
-        <button class="rw-btn" id="exploreBtn">Khám phá bất ngờ →</button>
-      </div>
+  <div id="input-panel">
+    <h3>list</h3>
+    <textarea id="items-textarea" placeholder="Nhập mỗi tên hoặc số trên 1 dòng..."></textarea>
+    <div class="btn-row">
+      <button class="btn-apply" id="apply-list-btn">aplly</button>
+      <button class="btn-default-45" id="load-45-btn" title="Tải lại dãy số từ 1 đến 45">1–45</button>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <div id="history-panel">
+    <h3>tuat vô cũi (<span id="picked-count">0</span>)</h3>
+    <div id="history-list"></div>
+  </div>
+
+  <div id="result-popup">
+    <div class="title"> đã xích được </div>
+    <div class="big-number" id="popup-number">00</div>
+    <button id="continue-btn">tiếp tục </button>
+  </div>
+
+  <div id="bottom-controls">
+    <button id="spin-btn">start</button>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
