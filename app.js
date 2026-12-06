@@ -342,6 +342,7 @@ function createDogWithLabel(labelText) {
   const labelSprite = createLabelSprite(labelText);
   labelSprite.position.set(0, skin === 'chocao' ? 2.6 : 2.35, 0);
   dog.add(labelSprite);
+  dog.userData.labelSprite = labelSprite;
 
   return dog;
 }
@@ -364,6 +365,8 @@ function spawnRow(zPos) {
   const activeLabels = houseRows
     .filter(r => !r.targeted && r.label !== null)
     .map(r => r.label);
+  // Con chó đang bị xích vẫn đang "có mặt": không sinh thêm bản sao mang cùng số.
+  if (hookedDogData && hookedDogData.label !== null) activeLabels.push(hookedDogData.label);
   const assignedLabel = pickRandomItem(activeLabels);
   const dogSide = Math.random() < 0.5 ? 'left' : 'right';
 
@@ -389,6 +392,38 @@ function spawnRow(zPos) {
   };
 }
 
+
+// Đổi số trên 1 con chó đang đứng trước nhà (giữ nguyên con chó, chỉ thay bảng số).
+function relabelDog(row, newLabel) {
+  const dog = row.dog;
+  const oldSprite = dog.userData.labelSprite;
+  const y = oldSprite ? oldSprite.position.y : 2.35;
+  if (oldSprite) {
+    dog.remove(oldSprite);
+    if (oldSprite.material.map) oldSprite.material.map.dispose();
+    oldSprite.material.dispose();
+  }
+  const sprite = createLabelSprite(newLabel);
+  sprite.position.set(0, y, 0);
+  dog.add(sprite);
+  dog.userData.labelSprite = sprite;
+  row.label = newLabel;
+}
+
+// "No repeat": số đã bốc rồi thì không còn con chó nào trên đường mang số đó nữa.
+// Gọi sau mỗi lần bốc được và khi bật lại ô "no repeat" giữa chừng.
+function refreshStaleDogs() {
+  if (!noRepeatChk.checked || getAvailableItems().length === 0) return;
+  houseRows.forEach(row => {
+    if (!row.dog || row.targeted || !pickedItems.includes(row.label)) return;
+    const shown = houseRows
+      .filter(r => r !== row && r.dog && !r.targeted)
+      .map(r => r.label);
+    if (hookedDogData) shown.push(hookedDogData.label);
+    const newLabel = pickRandomItem(shown);
+    if (newLabel !== null) relabelDog(row, newLabel);
+  });
+}
 
 function resetAll() {
   customSFX.stop();
@@ -523,6 +558,7 @@ function finalizeHunt() {
 
     currentSuccessChance = 0.5;
     updateStatsUI();
+    refreshStaleDogs();
 
     popupNumberEl.innerText = caughtLabel;
     resultPopup.style.display = 'block';
@@ -578,7 +614,10 @@ document.getElementById('load-45-btn').addEventListener('click', () => {
   resetAll();
 });
 document.getElementById('reset-pool-btn').addEventListener('click', resetAll);
-noRepeatChk.addEventListener('change', updateStatsUI);
+noRepeatChk.addEventListener('change', () => {
+  updateStatsUI();
+  refreshStaleDogs();
+});
 spinBtn.addEventListener('click', startBotHunt);
 document.getElementById('continue-btn').addEventListener('click', closePopup);
 
