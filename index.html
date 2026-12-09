@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hunt tuat</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <div id="top-bar">
+    <span> <b>hunt sv</b></span>
+    <span class="badge">Còn lại: <span id="remaining-count">45</span></span>
+    <label class="toggle">
+      <input type="checkbox" id="no-repeat-chk" checked />
+      no repeat
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="sound-chk" checked />
+      sound
+    </label>
+    <button class="btn-reset" id="reset-pool-btn">restart</button>
+  </div>
+
+  <div id="input-panel">
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-settings-btn">thông số</button>
+      <button type="button" class="tab" id="tab-list-btn">list</button>
+    </div>
+
+    <div id="tab-list" class="tab-body" style="display: none">
+      <textarea id="items-textarea" placeholder="Nhập mỗi tên hoặc số trên 1 dòng..."></textarea>
+      <div class="btn-row">
+        <button class="btn-apply" id="apply-list-btn">aplly</button>
+        <button class="btn-default-45" id="load-45-btn" title="Tải lại dãy số từ 1 đến 45">1–45</button>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="tab-body">
+      <div class="setting">
+        <div class="setting-head"><span>Tốc độ đi săn</span><b id="hunt-speed-val">1.0×</b></div>
+        <input type="range" id="hunt-speed" min="0.5" max="4" step="0.1" value="1" />
+      </div>
+
+      <div class="setting">
+        <div class="setting-head"><span>Tốc độ kéo dây</span><b id="pull-speed-val">1.0×</b></div>
+        <input type="range" id="pull-speed" min="0.5" max="4" step="0.1" value="1" />
+      </div>
+
+      <div class="setting">
+        <div class="setting-head"><span>Tỉ lệ săn thành công</span><b id="success-rate-val">50%</b></div>
+        <input type="range" id="success-rate" min="5" max="100" step="5" value="50" />
+        <label class="toggle small" title="Bật: sau lượt hụt, tỉ lệ lượt kế tiếp được cộng thêm 25% (mặc định giống bản gốc: 50% rồi 75%)">
+          <input type="checkbox" id="fail-bonus-chk" checked />
+          hụt thì lượt sau +25%
+        </label>
+      </div>
+
+      <div class="setting">
+        <div class="setting-head"><span>Bắt số chỉ định</span></div>
+        <div class="btn-row">
+          <input type="text" id="target-input" placeholder="số / tên" autocomplete="off" />
+          <button type="button" class="btn-apply btn-go" id="target-go-btn" title="Tạo con chó mang số này ở phía trước rồi đi bắt">tạo &amp; bắt</button>
+        </div>
+        <label class="toggle small" title="Bật: lượt bắt số chỉ định luôn trúng. Tắt: vẫn theo tỉ lệ thành công, hụt thì tự đuổi lại">
+          <input type="checkbox" id="sure-catch-chk" checked />
+          chắc chắn bắt được
+        </label>
+        <div id="target-msg" class="msg"></div>
+        <button type="button" class="btn-default-45" id="target-cancel-btn" style="display: none">huỷ chỉ định</button>
+      </div>
+
+      <button type="button" class="btn-default-45" id="settings-reset-btn">về mặc định</button>
+    </div>
+  </div>
+
+  <div id="history-panel">
+    <h3>tuat vô cũi (<span id="picked-count">0</span>)</h3>
+    <div id="history-list"></div>
+  </div>
+
+  <div id="result-popup">
+    <div class="title"> đã xích được </div>
+    <div class="big-number" id="popup-number">00</div>
+    <button id="continue-btn">tiếp tục </button>
+  </div>
+
+  <div id="bottom-controls">
+    <button id="spin-btn">start</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
